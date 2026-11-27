@@ -1,40 +1,53 @@
-<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b53"><title>e-Label | Sistem Semakan Pelabelan Semula</title><link rel="stylesheet" href="styles.css"></head><body>
-<section id="loginScreen" class="login-screen">
-  <div class="login-panel">
-    <div class="login-icon">e<span>✓</span></div>
-    <div class="login-eyebrow">KEMENTERIAN KESIHATAN MALAYSIA · UAT</div>
-    <h1>Selamat Datang ke e-Label</h1>
-    <p>Sistem Pengurusan Permohonan Semakan Pelabelan Semula Produk</p>
-    <div class="login-alert">UAT — ujian MySTEP dan KPP sebenar menggunakan OTP. Jangan masukkan kata laluan akaun MOH. Simulator lama dikekalkan untuk paparan sahaja.</div>
-    <div class="portal-switch"><button id="staffTab" class="portal-tab active" type="button">🔐 Pegawai KKM</button><button id="applicantTab" class="portal-tab" type="button">✉ Portal Pemohon</button></div><form id="loginForm" autocomplete="off">
-      <div class="login-alert" style="background:#e4f5ec;color:#175a3d;border-color:#a7d8bc"><strong>UAT SEBENAR (3 LANGKAH)</strong> — MySTEP dan KPP menggunakan pengesahan OTP; tindakan disimpan terus dalam Google Sheets.</div>
-      <a id="staffRealPortalLink" class="login-submit" style="display:block;text-decoration:none;text-align:center" href="https://script.google.com/macros/s/AKfycbwqQB-N3uTgxgS0QlJ0n35yRqqEgcgZS4QVNCv85rxdrV-qI2SZ1USqGG287BCsZG1fvw/exec?portal=staff">Masuk Portal Pegawai Sebenar (OTP) →</a>
-      <details style="margin:15px 0;color:#637b95"><summary style="cursor:pointer">Buka simulator pegawai lama (tanpa simpan ke Sheets)</summary><div style="padding-top:8px">
-      <label for="loginEmail">E-mel pegawai</label>
-      <input id="loginEmail" type="email" placeholder="nama@moh.gov.my" required autocomplete="off">
-      <label for="loginPassword">Kata laluan demo</label>
-      <input id="loginPassword" type="password" placeholder="Masukkan kata laluan demo" required autocomplete="off">
-      <div id="loginError" class="login-error hidden" role="alert"></div>
-      <button type="submit" class="login-submit">Masuk Simulator (Pelayar Sahaja) →</button></div></details>
-    </form>
-    <form id="applicantLoginForm" class="hidden" autocomplete="off">
-      <div class="login-alert" style="background:#e8f5ec;color:#145c32;border-color:#b0dac0">OTP enam digit akan dihantar ke e-mel berdaftar melalui Google Apps Script. Tiada kata laluan diperlukan.</div>
-      <button type="submit" class="login-submit">Teruskan ke Portal OTP Pemohon →</button>
-      <div id="applicantLoginError" class="login-error hidden" role="alert"></div>
-    </form>
-    <small>Gunakan butang OTP sebenar untuk ujian tiga langkah. Simulator lama tidak menyimpan data ke Google Sheets.</small>
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b53">
+  <meta name="description" content="Portal UAT e-Label — akses pegawai dan pemohon melalui Google Apps Script secara selamat.">
+  <meta name="referrer" content="no-referrer">
+  <title>e-Label | Portal UAT Seksyen Pematuhan Import</title>
+  <link rel="stylesheet" href="styles.css?v=uat2-20261127">
+  <script defer src="config.js?v=uat2-20261127"></script>
+  <script defer src="app.js?v=uat2-20261127"></script>
+</head>
+<body>
+  <a class="skip-link" href="#kandungan">Langkau ke kandungan</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navigasi e-Label">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">e<span>✓</span></div><div class="brand-copy"><span>SEKSYEN PEMATUHAN IMPORT</span><strong>e-Label</strong><small>Pengurusan Permohonan</small></div></div>
+      <div class="nav-label">PUSAT UAT</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#utama"><span aria-hidden="true">▦</span> Ringkasan</a>
+        <a class="nav-link" href="#akses"><span aria-hidden="true">↗</span> Portal Operasi</a>
+        <a class="nav-link" href="#aliran"><span aria-hidden="true">⇄</span> Aliran Fail</a>
+        <a class="nav-link" href="#ujian"><span aria-hidden="true">☑</span> Senarai Ujian</a>
+      </nav>
+      <div class="sidebar-foot"><span class="online-dot"></span><div><strong>STAGING UAT</strong><small>Bukan sistem produksi</small></div></div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar"><div class="crumb"><strong>e-Label</strong><span>/ Portal UAT</span></div><div class="top-right"><span class="header-badge">STAGING · 27 NOV 2026</span><span class="top-avatar" aria-hidden="true">e✓</span></div></header>
+      <main id="kandungan" class="content">
+        <section class="hero" id="utama" aria-labelledby="hero-title">
+          <div class="hero-text"><div class="eyebrow">KEMENTERIAN KESIHATAN MALAYSIA · UAT DALAMAN</div><h1 id="hero-title">Selamat Datang ke <span>e-Label</span></h1><p>Sistem Pengurusan Permohonan Pelabelan Semula Produk — jejak pergerakan fail fizikal melalui QR, joblist dan notifikasi.</p><div class="hero-actions"><a class="btn btn-light" id="staffPrimary" href="#akses" rel="noreferrer">Buka Portal Pegawai <span aria-hidden="true">↗</span></a><a class="btn btn-outline-light" id="applicantPrimary" href="#akses" rel="noreferrer">Portal Pemohon</a></div></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-card"><div class="art-top"><span class="art-icon">▦</span><span class="art-dots">● ● ●</span></div><div class="art-line long"></div><div class="art-line medium"></div><div class="art-kpi"><span>QR</span><span>⇄</span><span>✓</span></div><div class="art-foot">SERAH <span>→</span> TERIMA <span>→</span> SELESAI</div></div></div>
+        </section>
+        <section class="note" aria-label="Status sambungan"><span class="note-icon" aria-hidden="true">ⓘ</span><div><strong>GitHub ialah pintu masuk UAT.</strong> Semua login OTP, pendaftaran, SERAH/TERIMA dan data sebenar dilaksanakan dalam portal Apps Script <em>sd_import</em>. Tiada simulator atau data permohonan disimpan di GitHub.</div></section>
+        <section id="akses" class="section" aria-labelledby="access-title"><div class="section-head"><div><div class="section-kicker">PINTU MASUK OPERASI</div><h2 id="access-title">Pilih portal untuk memulakan ujian</h2><p>Setiap pautan membawa pengguna ke sistem sebenar yang menggunakan Google Sheets dan Drive.</p></div><span class="section-tag">OTP e-mel</span></div>
+          <div class="access-grid">
+            <article class="access-card staff"><div class="card-icon blue">♙</div><span class="small-tag blue-tag">PEGAWAI KKM</span><h3>Portal Pegawai</h3><p>MySTEP, KPP, Penyemak Label, Penjana Surat, PT dan Super Admin.</p><div class="card-features"><span>✓ Login OTP</span><span>✓ QR &amp; pergerakan fail</span><span>✓ Joblist dan peranan</span></div><a id="staffLink" class="btn btn-primary full" href="#akses">Masuk Portal Pegawai <span aria-hidden="true">↗</span></a></article>
+            <article class="access-card applicant"><div class="card-icon green">✉</div><span class="small-tag green-tag">PEMOHON / INDUSTRI</span><h3>Portal Pemohon</h3><p>Semak perjalanan permohonan melalui e-mel berdaftar dan pengesahan OTP.</p><div class="card-features"><span>✓ Status &amp; timeline</span><span>✓ OTP pemohon</span><span>✓ Fungsi tambahan mengikut fasa UAT</span></div><a id="applicantLink" class="btn btn-green full" href="#akses">Masuk Portal Pemohon <span aria-hidden="true">↗</span></a></article>
+          </div>
+        </section>
+        <section class="section" id="aliran"><div class="section-head"><div><div class="section-kicker">ALIRAN OPERASI</div><h2>Fail bergerak secara fizikal, status direkod secara digital</h2></div></div>
+          <div class="steps"><div class="step"><div class="step-n">01</div><strong>Daftar</strong><small>MySTEP daftar permohonan</small></div><div class="step"><div class="step-n">02</div><strong>Jana QR</strong><small>Cetak label pada fail</small></div><div class="step"><div class="step-n">03</div><strong>Serah</strong><small>Rekod pegawai penerima</small></div><div class="step"><div class="step-n">04</div><strong>Terima</strong><small>Selepas fail fizikal tiba</small></div><div class="step"><div class="step-n">05</div><strong>Selesai</strong><small>Rekod kemajuan dan serahan berikutnya</small></div></div>
+        </section>
+        <section class="section" id="ujian"><div class="section-head"><div><div class="section-kicker">UAT DISEMBER 2026</div><h2>Senarai semak ujian</h2><p>Ini pelan ujian, bukan bukti semua fungsi sudah lulus.</p></div></div>
+          <div class="test-grid"><div class="test-item"><span class="pill achieved">Ujian awal ada</span><strong>OTP pegawai</strong><small>Log masuk mengikut akaun dan peranan</small></div><div class="test-item"><span class="pill achieved">Ujian awal ada</span><strong>Pendaftaran &amp; QR</strong><small>ID permohonan dan cetakan QR</small></div><div class="test-item"><span class="pill achieved">Ujian awal ada</span><strong>SERAH / TERIMA</strong><small>Rekod pergerakan fizikal dan audit</small></div><div class="test-item"><span class="pill pending">Perlu uji</span><strong>KPP → Penyemak → KPP</strong><small>Agihan, Level 1 dan pengesahan akhir</small></div><div class="test-item"><span class="pill pending">Perlu uji</span><strong>Notifikasi e-mel</strong><small>Penghantaran dan rekod kegagalan</small></div><div class="test-item"><span class="pill pending">Perlu uji</span><strong>Dokumen tambahan &amp; PT</strong><small>Serahan dokumen dan surat akhir</small></div></div>
+        </section>
+        <div id="caseBar" class="case-bar hidden" role="status"></div>
+      </main><footer class="footer">e-Label · Seksyen Pematuhan Import · STAGING UAT · Tiada rekod pemohon disimpan di GitHub Pages.</footer>
+    </div>
   </div>
-</section>
-<div id="app" class="app-shell hidden">
-  <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">e<span>✓</span></div><div><small>KKM • PROTOTAIP UAT</small><strong>e-Label</strong><span>Semakan Pelabelan<br>Semula Produk</span></div></div>
-    <div class="side-caption">RUANG KERJA</div><nav id="nav"></nav>
-    <div class="side-footer"><span class="uat-dot"></span><div><b>Persekitaran UAT</b><small>Data demonstrasi • bukan rekod rasmi</small></div></div>
-  </aside>
-  <div class="shell-main"><header class="topbar"><button class="mobile-toggle icon-button" id="toggleNav" aria-label="Buka menu">☰</button><div class="crumb"><b>e-Label</b><span id="crumbText"> / Dashboard</span></div><div class="top-actions"><span class="env-badge">UAT v1.9.1</span><div class="notify-wrap"><button class="icon-button notification-bell" id="bellBtn" title="Notifikasi" aria-label="Notifikasi"><span>♧</span><i id="bellCount">0</i></button><div class="notifications hidden" id="notifyPanel"></div></div><div class="role-control" id="roleControl"><div class="avatar">A</div><div><small>Simulasi peranan UAT</small><select id="roleSelect" aria-label="Pilih peranan"><option value="KPP">KPP / Ketua Penolong Pengarah</option><option value="MYSTEP">MySTEP / Pendaftaran</option><option value="REVIEWER">Pegawai Penyemak</option><option value="LETTER">Penjana Surat</option><option value="LETTER_REVIEWER">Penyemak Surat</option></select></div></div><button id="logoutBtn" class="icon-button" title="Log keluar" aria-label="Log keluar">⇥</button></div></header>
-  <main id="content" class="content"></main><footer class="footer">e-Label UAT · Paparan simulasi dengan storan pelayar setempat · Akses rasmi belum diaktifkan</footer></div>
-</div>
-<div id="toast" class="toast hidden" role="status"></div><div id="modalRoot"></div>
-<script src="config.js"></script><script>
-/* Staff UAT goes to the SAME Apps Script deployment as the applicant OTP portal. */
-(function(){var link=document.getElementById('staffRealPortalLink');var url=window.ELABEL_CONFIG&&window.ELABEL_CONFIG.applicantPortalUrl;if(link&&url){link.href=url+(url.includes('?')?'&':'?')+'portal=staff'}})();
-</script><script src="app.js"></script></body></html>
+</body>
+</html>
